@@ -12,7 +12,9 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:co
 @keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}}
 #tapHint{margin-top:14px;font-size:20px;color:#ffd9ec;letter-spacing:.04em}
 #stage{display:none;flex-direction:column;align-items:center;width:100%}
-#bunny{width:min(58vw,280px);animation:bob 2.4s ease-in-out infinite}
+#bitmoji{width:min(62vw,300px);animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,95,158,.55))}
+#topText{font-size:clamp(17px,4.6vw,24px);line-height:1.45;color:#ffe3f0;margin-bottom:6px}
+#topText b{color:#ffd166}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
 .face{display:none}.face.on{display:block}
 #lyrics{min-height:190px;margin-top:8px;display:flex;flex-direction:column;justify-content:center;gap:10px}
@@ -33,27 +35,8 @@ border-radius:999px;padding:10px 22px;font-size:17px;cursor:pointer}
     <div id="tapHint">dil par tap karo…</div>
   </div>
   <div id="stage">
-    <svg id="bunny" viewBox="0 0 300 320" aria-hidden="true">
-      <ellipse cx="98" cy="78" rx="34" ry="72" fill="#fff" transform="rotate(-14 98 78)"/>
-      <ellipse cx="202" cy="78" rx="34" ry="72" fill="#fff" transform="rotate(14 202 78)"/>
-      <ellipse cx="98" cy="84" rx="17" ry="50" fill="#ffb7d1" transform="rotate(-14 98 84)"/>
-      <ellipse cx="202" cy="84" rx="17" ry="50" fill="#ffb7d1" transform="rotate(14 202 84)"/>
-      <circle cx="150" cy="190" r="92" fill="#fff"/>
-      <g><circle cx="222" cy="112" r="17" fill="#ff5f9e"/><circle cx="250" cy="98" r="17" fill="#ff5f9e"/><circle cx="236" cy="105" r="10" fill="#d6336c"/></g>
-      <ellipse cx="92" cy="216" rx="24" ry="14" fill="#ffb7d1" opacity=".85"/>
-      <ellipse cx="208" cy="216" rx="24" ry="14" fill="#ffb7d1" opacity=".85"/>
-      <g class="face" data-f="shy"><path d="M92 190q16 14 32 0M176 190q16 14 32 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M138 232q12 10 24 0" stroke="#d6336c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-      <g class="face" data-f="sing"><circle cx="108" cy="188" r="9" fill="#333"/><circle cx="192" cy="188" r="9" fill="#333"/>
-        <ellipse cx="150" cy="234" rx="15" ry="19" fill="#d6336c"/><text x="238" y="180" font-size="34" fill="#ffd9ec">♪</text><text x="34" y="150" font-size="28" fill="#ffd9ec">♫</text></g>
-      <g class="face" data-f="love"><text x="78" y="205" font-size="42">😍</text><text x="176" y="205" font-size="42">😍</text>
-        <path d="M132 230q18 16 36 0" stroke="#d6336c" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-      <g class="face" data-f="dreamy"><path d="M92 186q16 10 32 0M176 186q16 10 32 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M140 234q10 7 20 0" stroke="#d6336c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-      <g class="face" data-f="wink"><circle cx="108" cy="188" r="9" fill="#333"/><path d="M176 188q16 12 32 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <path d="M130 228q20 18 40 0" stroke="#d6336c" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-      <text x="126" y="306" font-size="44">💗</text>
-    </svg>
+    <div id="topText">Just imagine someone text you on<br>31 December 12:00 Am and said;<br><b>I wanna start the "First Moment" of this year with 'you'..</b></div>
+    <img id="bitmoji" src="bitmoji.png" alt="">
     <div id="lyrics"></div>
     <button id="musicBtn">♪ Pause</button>
   </div>
@@ -65,14 +48,12 @@ for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';
 const z=1+Math.random()*2.4;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*2}s`;stars.appendChild(s);}
 // [time, text, big?] — timestamps measured from the actual recording, relative to trimmed audio
 const L=[
-[1.5,"Tumne na jaana…"],[4.5,"ke main deewaani,"],[7.5,"lekar aayi hoon dil ka paimaana"],[12.5,"mere dil ki hai jo daastaan…"],
-[18.5,"Suno na, suno na,",1],[20.5,"sun lo na…",1],[24.5,"Humsafar mujhko chun lo na",1],[28.5,"Suno na, suno na…",1],
-[36.5,"Tumne na jaana…"],[39.5,"ke main deewaani,"],[42.5,"lekar aayi hoon dil ka paimaana"],[47.5,"mere dil ki hai jo daastaan…"],
-[53.5,"Suno na, suno na,",1],[55.5,"sun lo na…",1],[59.5,"Humsafar mujhko chun lo na",1],[63.5,"Suno na, suno na…",1],
-[74.7,"Tum jo gumsum ho,"],[77.7,"to main hairaan hoon"],[79.7,"ye raaz kaise"],[81.7,"tumko bataun…"],
-[83.7,"Tum jo gumsum ho,"],[86.7,"to main hairaan hoon"],[88.7,"ye raaz kaise"],[90.7,"tumko bataun…"],
-[106.7,"Tum par marti hoon main,",1],[110.7,"sach kehti hoon…",1],[112.7,"Maang ke dekh lo",1],[115.7,"mujhse jaan…",1],
-[118.7,"Suno na, suno na,",1],[121.7,"sun lo na…",1],[124.7,"Humsafar mujhko chun lo na",1],[128.7,"Suno na, suno na…",1]
+[1.2,"Tum jo gumsum ho,"],[4.2,"to main hairaan hoon"],[6.2,"ye raaz kaise"],[8.2,"tumko bataun…"],
+[10.2,"Tum jo gumsum ho,"],[13.2,"to main hairaan hoon"],[15.2,"ye raaz kaise"],[17.2,"tumko bataun…"],
+[19.3,"Tumne na jaana…"],[22.3,"ke main deewaani,"],[25.3,"lekar aayi hoon dil ka paimaana"],[30.3,"mere dil ki hai jo daastaan…"],
+[36.3,"Suno na, suno na,",1],[38.3,"sun lo na…",1],[42.3,"Humsafar mujhko chun lo na",1],[46.3,"Suno na, suno na…",1],
+[54.8,"Tum par marti hoon main,",1],[58.8,"sach kehti hoon…",1],[60.8,"Maang ke dekh lo",1],[63.8,"mujhse jaan…",1],
+[66.8,"Suno na, suno na,",1],[69.8,"sun lo na…",1],[72.8,"Humsafar mujhko chun lo na",1],[76.8,"Suno na, suno na…",1]
 ];
 const audio=document.getElementById('song'),lyr=document.getElementById('lyrics');
 const faces=[...document.querySelectorAll('.face')];
@@ -80,7 +61,7 @@ const expr=['shy','sing','love','dreamy','wink','sing'];
 let curGroup=-1;
 function setFace(t){
   let name=expr[Math.floor(t/6)%expr.length];
-  if(t>=106&&t<118)name='love';
+  if(t>=54&&t<66)name='love';
   faces.forEach(f=>f.classList.toggle('on',f.dataset.f===name));
 }
 function tick(){
