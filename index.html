@@ -56,12 +56,12 @@ const L=[
 [66.8,"Suno na, suno na,",1],[69.8,"sun lo na…",1],[72.8,"Humsafar mujhko chun lo na",1],[76.8,"Suno na, suno na…",1]
 ];
 const audio=document.getElementById('song'),lyr=document.getElementById('lyrics');
-const faces=[];const bitmojis=['bitmoji.png','bitmoji2.png','bitmoji3.png','bitmoji.png','bitmoji2.png'];let curBit=-1;
+const faces=[];const bitmojis=['bitmoji.png','bitmoji2.png','bitmoji.png','bitmoji2.png'];let curBit=-1;
 const expr=['shy','sing','love','dreamy','wink','sing'];
 let curGroup=-1;
 function setFace(t){
   let idx=Math.floor(t/7)%bitmojis.length;
-  if(t>=54&&t<66)idx=2;
+  if(t>=54&&t<66)idx=0;
   if(idx!==curBit){curBit=idx;const img=document.getElementById('bitmoji');
     img.style.transform='scale(.85) rotate(-3deg)';
     setTimeout(()=>{img.src=bitmojis[idx];img.style.transform='';},180);}
