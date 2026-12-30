@@ -12,7 +12,7 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:co
 @keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.14)}36%{transform:scale(1)}}
 #tapHint{margin-top:14px;font-size:20px;color:#ffd9ec;letter-spacing:.04em}
 #stage{display:none;flex-direction:column;align-items:center;width:100%}
-#bitmoji{width:min(62vw,300px);animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,95,158,.55))}
+#bitmoji{width:min(62vw,300px);height:min(62vw,300px);object-fit:contain;transition:transform .35s;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,95,158,.55))}
 #topText{font-size:clamp(17px,4.6vw,24px);line-height:1.45;color:#ffe3f0;margin-bottom:6px}
 #topText b{color:#ffd166}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
@@ -56,13 +56,15 @@ const L=[
 [66.8,"Suno na, suno na,",1],[69.8,"sun lo na…",1],[72.8,"Humsafar mujhko chun lo na",1],[76.8,"Suno na, suno na…",1]
 ];
 const audio=document.getElementById('song'),lyr=document.getElementById('lyrics');
-const faces=[...document.querySelectorAll('.face')];
+const faces=[];const bitmojis=['bitmoji.png','bitmoji2.png','bitmoji3.png','bitmoji.png','bitmoji2.png'];let curBit=-1;
 const expr=['shy','sing','love','dreamy','wink','sing'];
 let curGroup=-1;
 function setFace(t){
-  let name=expr[Math.floor(t/6)%expr.length];
-  if(t>=54&&t<66)name='love';
-  faces.forEach(f=>f.classList.toggle('on',f.dataset.f===name));
+  let idx=Math.floor(t/7)%bitmojis.length;
+  if(t>=54&&t<66)idx=2;
+  if(idx!==curBit){curBit=idx;const img=document.getElementById('bitmoji');
+    img.style.transform='scale(.85) rotate(-3deg)';
+    setTimeout(()=>{img.src=bitmojis[idx];img.style.transform='';},180);}
 }
 function tick(){
   const t=audio.currentTime;setFace(t);
